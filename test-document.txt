@@ -1,0 +1,1 @@
+Machine learning algorithms require large amounts of training data to achieve optimal performance. Neural networks use backpropagation to adjust weights and minimize loss functions during the training process.

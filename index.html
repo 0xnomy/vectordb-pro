@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>VectorDB Pro - AI-Powered Semantic Search</title>
+    <link rel="stylesheet" href="style.css" />
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+    <script>
+        pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+    </script>
+</head>
+
+<body>
+    <div class="bg-grid"></div>
+    <header class="header">
+        <div class="header-inner">
+            <div class="logo">
+                <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
+                    <rect width="32" height="32" rx="8" fill="url(#grad)" />
+                    <path d="M16 8L24 16L16 24L8 16L16 8Z" fill="white" opacity="0.9" />
+                    <defs>
+                        <linearGradient id="grad" x1="0" y1="0" x2="32" y2="32">
+                            <stop stop-color="#6ee7ff" />
+                            <stop offset="1" stop-color="#0ea5e9" />
+                        </linearGradient>
+                    </defs>
+                </svg>
+                <span>VectorDB Pro</span>
+            </div>
+            <h1>AI-Powered Semantic Search</h1>
+            <p class="subtitle">Transform documents into vectors • Visualize embeddings in real-time • Find similar
+                content instantly</p>
+        </div>
+    </header>
+
+    <section class="education-banner">
+        <div class="education-content">
+            <div class="education-icon">💡</div>
+            <div>
+                <h3>How Semantic Search Works</h3>
+                <p>This tool converts documents into numerical vectors using <strong>Term Frequency</strong> embeddings.
+                    Similar documents cluster together in vector space. When you search, your query becomes a vector
+                    too, and we find the closest documents using <strong>cosine similarity</strong> – measuring the
+                    angle between vectors. Closer angle = more similar content!</p>
+            </div>
+        </div>
+    </section>
+
+    <main class="container">
+        <section class="panel data-panel">
+            <div class="panel-header">
+                <h2>📄 Data Input</h2>
+                <div class="badge">Multi-format</div>
+            </div>
+            <textarea id="doc-input" placeholder="Type or paste a document here..." rows="4"></textarea>
+
+            <div class="upload-zone" id="upload-zone">
+                <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M17 8l-5-5-5 5M12 3v12" />
+                </svg>
+                <p>Drag & drop files or <label for="file-input" class="upload-link">browse</label></p>
+                <small>Supports PDF, TXT, MD • Max 10MB per file</small>
+                <input type="file" id="file-input" accept=".pdf,.txt,.md" multiple hidden />
+            </div>
+
+            <div class="row">
+                <button id="add-doc" class="btn primary-outline">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="12" y1="5" x2="12" y2="19" />
+                        <line x1="5" y1="12" x2="19" y2="12" />
+                    </svg>
+                    Add Document
+                </button>
+                <button id="load-demo" class="btn alt">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <polyline points="23 4 23 10 17 10" />
+                        <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10" />
+                    </svg>
+                    Load Demo
+                </button>
+                <button id="preview-demo" class="btn ghost" title="Preview demo dataset">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" />
+                        <circle cx="12" cy="12" r="3" />
+                    </svg>
+                </button>
+            </div>
+
+            <div class="stats-row">
+                <div class="stat-card">
+                    <div class="stat-value" id="doc-count">0</div>
+                    <div class="stat-label">Documents</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value" id="vocab-count">0</div>
+                    <div class="stat-label">Vocabulary</div>
+                </div>
+            </div>
+
+            <button id="clear" class="btn ghost full-width">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <polyline points="3 6 5 6 21 6" />
+                    <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" />
+                </svg>
+                Clear All Data
+            </button>
+        </section>
+
+        <section class="panel viz-panel">
+            <div class="panel-header">
+                <h2>🎯 Vector Space</h2>
+                <div class="badge pulse">Live</div>
+            </div>
+            <div class="viz-wrap">
+                <canvas id="viz" width="800" height="500"></canvas>
+                <div class="viz-overlay" id="processing-overlay" style="display:none">
+                    <div class="spinner"></div>
+                    <p>Processing documents...</p>
+                </div>
+            </div>
+            <div class="viz-legend">
+                <div><span class="dot query"></span> Query Vector</div>
+                <div><span class="dot result"></span> Top Matches</div>
+                <div><span class="dot doc"></span> Documents</div>
+            </div>
+            <div class="viz-hint">💡 Tip: Drag nodes to explore the vector space!</div>
+            reset view</div>
+        </section>
+
+        <section class="panel query-panel">
+            <div class="panel-header">
+                <h2>🔍 Semantic Search</h2>
+            </div>
+            <div class="search-box">
+                <svg class="search-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                    stroke-width="2">
+                    <circle cx="11" cy="11" r="8" />
+                    <path d="m21 21-4.35-4.35" />
+                </svg>
+                <input id="query-input" placeholder="What are you looking for?" />
+            </div>
+            <div class="row">
+                <label class="k-selector">
+                    <span>Results:</span>
+                    <input id="top-k" type="number" min="1" max="20" value="5" class="small" />
+                </label>
+                <button id="search" class="btn primary">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="11" cy="11" r="8" />
+                        <path d="m21 21-4.35-4.35" />
+                    </svg>
+                    Search
+                </button>
+            </div>
+
+            <div id="results" class="results">
+                <!-- Results appear here -->
+            </div>
+        </section>
+
+        <aside class="panel details-panel">
+            <div class="panel-header">
+                <h2>📊 Details</h2>
+            </div>
+            <div id="node-details" class="details-content">
+                <div class="empty-state">
+                    <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
+                        opacity="0.3">
+                        <circle cx="12" cy="12" r="10" />
+                        <line x1="12" y1="8" x2="12" y2="12" />
+                        <line x1="12" y1="16" x2="12.01" y2="16" />
+                    </svg>
+                    <p>Hover over a node to see details</p>
+                </div>
+            </div>
+        </aside>
+    </main>
+
+    <footer class="footer">
+        <div class="footer-content">
+            <div>
+                <strong>VectorDB Pro</strong> • Client-side semantic search engine
+            </div>
+            <div class="footer-links">
+                <span>TF-IDF Embeddings</span>
+                <span>•</span>
+                <span>Cosine Similarity</span>
+                <span>•</span>
+                <span>Real-time Visualization</span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Demo Preview Modal -->
+    <div id="demo-modal" class="modal" style="display:none">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>📚 Demo Dataset Preview</h2>
+                <button class="modal-close" id="close-modal">&times;</button>
+            </div>
+            <div class="modal-body" id="demo-preview">
+                <!-- Populated by JS -->
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+
+</html>
